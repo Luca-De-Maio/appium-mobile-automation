@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!--
+  The same tests across two devices at once. parallel="tests" gives each <test> block
+  its own thread, and the udid parameter pins that thread to one emulator; the driver
+  itself is held in a ThreadLocal, so the two sessions never see each other.
+
+  Boot the second device first:
+    AVD_NAME=Pixel7_API35_2 EMULATOR_PORT=5556 ./scripts/setup-emulator.sh
+-->
+<suite name="wikipedia-parallel" parallel="tests" thread-count="2" verbose="1">
+  <listeners>
+    <listener class-name="dev.lucademaio.wikipedia.support.TestArtifactListener"/>
+  </listeners>
+
+  <test name="device-5554">
+    <parameter name="udid" value="emulator-5554"/>
+    <groups>
+      <run><include name="smoke"/></run>
+    </groups>
+    <packages>
+      <package name="dev.lucademaio.wikipedia.tests"/>
+    </packages>
+  </test>
+
+  <test name="device-5556">
+    <parameter name="udid" value="emulator-5556"/>
+    <groups>
+      <run><include name="smoke"/></run>
+    </groups>
+    <packages>
+      <package name="dev.lucademaio.wikipedia.tests"/>
+    </packages>
+  </test>
+</suite>

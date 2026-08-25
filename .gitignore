@@ -1,0 +1,9 @@
+target/
+apps/*.apk
+allure-results/
+allure-report/
+*.log
+.DS_Store
+.idea/
+*.iml
+artifacts/
