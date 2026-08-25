@@ -141,8 +141,14 @@ They are the interesting part of the repository.
 
 **The WebView's accessibility tree is not a source of truth.** My first content assertion read
 the article body out of the native accessibility tree, and it passed online and failed offline.
-The failure screenshot settled it: the page was fully rendered on screen while the tree held
-nothing but the title. Chromium publishes that tree lazily and it was measured going missing on
+The failure screenshot settled it — the page was fully rendered on screen while the tree held
+nothing but the title:
+
+![Saved article rendered with no network](docs/offline-article-rendered.png)
+
+That image was captured automatically by `TestArtifactListener` at the moment the assertion
+failed, with wifi and mobile data both off. The feature worked; the way the test was looking at
+it did not. Chromium publishes that tree lazily and it was measured going missing on
 a page that was completely painted — so a test built on it is a coin flip. The fix was to stop
 reading it: `HybridContext` switches to the `WEBVIEW` context and asserts against the DOM,
 which is what the page actually is. The native tree is still used for everything native.
