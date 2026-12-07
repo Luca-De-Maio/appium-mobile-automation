@@ -69,12 +69,11 @@ jobs:
           profile: pixel_6
           emulator-options: -no-window -no-audio -no-boot-anim -gpu swiftshader_indirect -no-snapshot
           disable-animations: true
+          # android-emulator-runner runs each line of `script` as its own command, so a
+          # backslash-continued command breaks; keep the Maven call on one line.
           script: |
             adb devices
-            mvn -B test \
-              -Dsuite=testng-${{ inputs.suite || 'smoke' }}.xml \
-              -DappPath=$PWD/apps/org.wikipedia_50600.apk \
-              -Dudid=emulator-5554
+            mvn -B test -Dsuite=testng-${{ inputs.suite || 'smoke' }}.xml -DappPath=$PWD/apps/org.wikipedia_50600.apk -Dudid=emulator-5554
 
       - name: Allure report
         if: always()
