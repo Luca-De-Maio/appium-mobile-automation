@@ -1,7 +1,7 @@
 # Wikipedia Android — Appium automation
 
 An Appium + Java UI automation suite for the [Wikipedia Android app](https://github.com/wikimedia/apps-android-wikipedia),
-built as a personal project by [Luca De Maio](https://github.com/lucademaio) to work hands-on
+built as a personal project by [Luca De Maio](https://github.com/Luca-De-Maio) to work hands-on
 with the parts of mobile testing that have no web equivalent.
 
 I have several years of automation experience on web and API — Java/Selenium, Playwright,
